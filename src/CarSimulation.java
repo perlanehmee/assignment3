@@ -1,7 +1,4 @@
 import java.util.ArrayList;
-import javax.swing.Timer;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
@@ -9,16 +6,25 @@ import java.awt.Dimension;
 
 public class CarSimulation {
     private final ArrayList<Car> cars = new ArrayList<>();
-    private final int delay = 50;
-    private Timer timer = new Timer(delay, new TimerListener());
     private final CollisionStopper collisionStopper = new CollisionStopper();
     private final ArrayList<SimulationObserver> observers = new ArrayList<>();
     private int panelWidth;
     private int panelHeight;
     private final Map<Car, Dimension> carDimensions = new HashMap<>();
 
-    public void startTimer() {
-        this.timer.start();
+        public void updateSimulation() {
+        for (Car car : cars) {
+            car.move();
+
+            Dimension size = carDimensions.get(car);
+
+            int maxX = panelWidth - size.width;
+            int maxY = panelHeight - size.height;
+
+            collisionStopper.checkCollision(car, maxX, maxY);
+        }
+
+        notifyObservers();
     }
 
     public void setBounds(int width, int height) {
@@ -92,27 +98,9 @@ public class CarSimulation {
     }
 
     private void notifyObservers() {
+        List<Car> currentCars = getCars();
         for (SimulationObserver observer : observers) {
-            observer.update();
-        }
-    }
-
-    private class TimerListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            for (Car car : cars) {
-                car.move();
-
-                Dimension size = carDimensions.get(car);
-
-                int maxX = panelWidth - size.width;
-                int maxY = panelHeight - size.height;
-
-                collisionStopper.checkCollision(car, maxX, maxY);
-            }
-
-            notifyObservers();
+            observer.update(currentCars);
         }
     }
 }

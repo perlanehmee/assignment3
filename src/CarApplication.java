@@ -1,17 +1,19 @@
 public class CarApplication {
     public static void main(String[] args) {
-        // Instance of this class
+        // Model and controller
         CarSimulation simulation = new CarSimulation();
         CarController cc = new CarController(simulation);
+        CarFactory carFactory = new DefaultCarFactory();
 
-        // Start a new view and send a reference to the controller
+        // View
         CarView frame = new CarView("CarSim 1.0", cc);
-        frame.drawPanel.setSimulation(simulation);
-        simulation.addObserver(frame.drawPanel);
-        CarRenderer renderer = frame.drawPanel.getCarRenderer();
+        DrawPanel drawPanel = frame.getDrawPanel();
+        simulation.addObserver(drawPanel);
+        CarRenderer renderer = drawPanel.getCarRenderer();
 
-        Volvo240 volvo240 = new Volvo240();
-        Saab95 saab95 = new Saab95();
+        // Initial cars, created through the factory
+        Car volvo240 = carFactory.createVolvo240();
+        Car saab95 = carFactory.createSaab95();
 
         saab95.setPosition(0, 150);
 
@@ -23,9 +25,10 @@ public class CarApplication {
                 renderer.getCarWidth(saab95),
                 renderer.getCarHeight(saab95));
 
-        simulation.setBounds(frame.drawPanel.getWidth(),
-                frame.drawPanel.getHeight());
+        simulation.setBounds(drawPanel.getWidth(), drawPanel.getHeight());
 
-        simulation.startTimer();
+        // Timer lives outside the model
+        SimulationTimer timer = new SimulationTimer(simulation);
+        timer.startTimer();
     }
 }

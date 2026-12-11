@@ -1,20 +1,13 @@
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.*;
 
 // This panel represents the animated part of the view with the car images.
 
 public class DrawPanel extends JPanel implements SimulationObserver {
     private final CarRenderer carRenderer = new CarRenderer();
-    private CarSimulation simulation;
-
-
-    public void setSimulation(CarSimulation simulation) {
-        this.simulation = simulation;
-    }
-
-    public CarRenderer getCarRenderer() {
-        return carRenderer;
-    }
+    private List<Car> cars = new ArrayList<>();
 
     // Initializes the drawing panel
     public DrawPanel(int x, int y) {
@@ -23,21 +16,23 @@ public class DrawPanel extends JPanel implements SimulationObserver {
         this.setBackground(Color.green);
     }
 
+    public CarRenderer getCarRenderer() {
+        return carRenderer;
+    }
+
     // This method is called each time the panel updates/refreshes/repaints itself
-    // TODO: Change to suit your needs.
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        if (simulation != null) {
-            for (Car car : simulation.getCars()) {
-                carRenderer.drawCar(g, car);
-            }
+        for (Car car : cars) {
+            carRenderer.drawCar(g, car);
         }
     }
 
     @Override
-    public void update() {
+    public void update(List<Car> cars) {
+        this.cars = cars;
         repaint();
     }
 }
