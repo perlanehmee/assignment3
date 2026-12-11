@@ -2,16 +2,17 @@ public class CarApplication {
     public static void main(String[] args) {
         // Model and controller
         CarSimulation simulation = new CarSimulation();
-        CarController cc = new CarController(simulation);
+       
         CarFactory carFactory = new DefaultCarFactory();
+        CarController cc = new CarController(simulation, carFactory);
 
-        // View
+        //View:
         CarView frame = new CarView("CarSim 1.0", cc);
         DrawPanel drawPanel = frame.getDrawPanel();
         simulation.addObserver(drawPanel);
         CarRenderer renderer = drawPanel.getCarRenderer();
 
-        // Initial cars, created through the factory
+        // cars are created through the carfactory now.
         Car volvo240 = carFactory.createVolvo240();
         Car saab95 = carFactory.createSaab95();
 
@@ -27,7 +28,7 @@ public class CarApplication {
 
         simulation.setBounds(drawPanel.getWidth(), drawPanel.getHeight());
 
-        // Timer lives outside the model
+        //I made it into separate class. starting it makes car begin moving.
         SimulationTimer timer = new SimulationTimer(simulation);
         timer.startTimer();
     }

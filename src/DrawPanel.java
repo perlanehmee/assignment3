@@ -7,6 +7,8 @@ import javax.swing.*;
 
 public class DrawPanel extends JPanel implements SimulationObserver {
     private final CarRenderer carRenderer = new CarRenderer();
+    /*Task 4: I made coupling low. DrawPanel kept a CarSimulation field and got the cars from it but
+    now it no longer depends on it by using update().*/
     private List<Car> cars = new ArrayList<>();
 
     // Initializes the drawing panel
@@ -29,7 +31,9 @@ public class DrawPanel extends JPanel implements SimulationObserver {
             carRenderer.drawCar(g, car);
         }
     }
-
+// used observer pattern.
+/*CarSimulation call this after every step and saves the new car list and calls repaint(),
+ which redraws the screen using paintComponent(). */
     @Override
     public void update(List<Car> cars) {
         this.cars = cars;

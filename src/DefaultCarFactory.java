@@ -1,5 +1,6 @@
 import java.util.Random;
 
+/* Task 4: This class will create the cars I listed in the CarFactory.java.  */
 public class DefaultCarFactory implements CarFactory {
     private final Random random = new Random();
 

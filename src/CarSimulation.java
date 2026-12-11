@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.awt.Dimension;
 
 public class CarSimulation {
+    private static final int MAX_CARS = 10;
     private final ArrayList<Car> cars = new ArrayList<>();
     private final CollisionStopper collisionStopper = new CollisionStopper();
     private final ArrayList<SimulationObserver> observers = new ArrayList<>();
@@ -12,6 +13,8 @@ public class CarSimulation {
     private int panelHeight;
     private final Map<Car, Dimension> carDimensions = new HashMap<>();
 
+        /* used SoC, removed it from TimerListener. Now SimulationTimer.java calls
+        this so screen can get redrawn by drawpanel.*/
         public void updateSimulation() {
         for (Car car : cars) {
             car.move();
@@ -23,7 +26,8 @@ public class CarSimulation {
 
             collisionStopper.checkCollision(car, maxX, maxY);
         }
-
+        /*Task 4: it sends the current list of cars to every observer like DrawPanel,
+        so they can show the new positions. */
         notifyObservers();
     }
 
@@ -83,10 +87,25 @@ public class CarSimulation {
             car.startEngine();
         }
     }
-
+    
+    // Task 5: added limit check 
     public void addCar(Car car, int width, int height) {
+        // Task 5: added limit check.
+        if (cars.size() >= MAX_CARS) {
+            return;
+        }
         cars.add(car);
         carDimensions.put(car, new Dimension(width, height));
+    }
+
+    //Task 5 method for removeCar
+    public void removeCar() {
+        if (cars.isEmpty()) {
+            return;
+        }
+        Car removedCar = cars.remove(cars.size() - 1);
+        carDimensions.remove(removedCar);
+        notifyObservers();
     }
 
     public List<Car> getCars() {

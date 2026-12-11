@@ -1,7 +1,8 @@
 import javax.swing.Timer;
 
-// This drives the simulation by calling updateSimulation() at a fixed rate.
-// It also keeps GUI/Swing timer code out of the model (CarSimulation).
+//Task 4:
+// This class runs the simulation by calling updateSimulation() method at a fixed rate of 50 millisec.
+// Took out the swing timer code out of the CarSimulation.java to follow SoC.
 
 public class SimulationTimer {
     private final int delay = 50;
@@ -10,7 +11,7 @@ public class SimulationTimer {
 
     public SimulationTimer(CarSimulation simulation) {
         this.simulation = simulation;
-        this.timer = new Timer(delay, e -> simulation.updateSimulation());
+        this.timer = new Timer(delay, e -> this.simulation.updateSimulation());
     }
 
     public void startTimer() {

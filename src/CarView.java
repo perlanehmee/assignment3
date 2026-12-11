@@ -4,16 +4,16 @@ import java.awt.*;
 /**
  * This class represents the full view of the MVC pattern of your car simulator.
  * It initializes with being center on the screen and attaching its controller in its state.
- * It communicates with the Controller by calling its methods when an action fires in
- * its components.
- * TODO: Write more actionListeners and wire the rest of the buttons
- **/
+ * It communicates with the Controller by calling its methods when an action fires in its components.
+ * When a user clicks any button, it will call the matching method of that in Carcontroller.java.
+**/ 
 
 public class CarView extends JFrame {
     public static final int X = 800;
     public static final int Y = 800;
 
     // The controller member
+    //Task 4: made these fields private.
     private CarController carC;
 
     private DrawPanel drawPanel = new DrawPanel(X, Y-240);
@@ -35,6 +35,10 @@ public class CarView extends JFrame {
     private JButton startButton = new JButton("Start all cars");
     private JButton stopButton = new JButton("Stop all cars");
 
+    
+    private JButton addCarButton = new JButton("Add car");
+    private JButton removeCarButton = new JButton("Remove car");
+
     // Constructor
     public CarView(String framename, CarController cc) {
         this.carC = cc;
@@ -46,7 +50,6 @@ public class CarView extends JFrame {
     }
 
     // Sets everything in place and fits everything
-    // TODO: Take a good look and make sure you understand (roughly) how these methods and components work
     private void initComponents(String title) {
         this.setTitle(title);
         this.setPreferredSize(new Dimension(X,Y));
@@ -78,6 +81,9 @@ public class CarView extends JFrame {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+        // Added two more controlpanel to show buttons for task 5.
+        controlPanel.add(addCarButton, 6);
+        controlPanel.add(removeCarButton, 7);
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -94,7 +100,7 @@ public class CarView extends JFrame {
         this.add(stopButton);
 
         // This actionListener is for the gas button only
-        // TODO: Create more for each component as necessary
+        // Create more for each component as necessary, if u want
         gasButton.addActionListener(e -> {
             carC.gas(gasAmount);
         });
@@ -118,6 +124,13 @@ public class CarView extends JFrame {
         });
         startButton.addActionListener(e -> {
             carC.startAllCars();
+        });
+        // Task 5: added fucntionality to add and remove cars for button.
+        addCarButton.addActionListener(e -> {
+            carC.addCar(drawPanel.getCarRenderer());
+        });
+        removeCarButton.addActionListener(e -> {
+            carC.removeCar();
         });
 
         // Make the panel layout more compact
